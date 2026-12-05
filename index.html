@@ -14,28 +14,28 @@
 <style>
   /* ---------- shadcn/ui zinc tokens ---------- */
   :root {
-    --background: #E9E1CE;
+    --background: #EDE7DA;
     --foreground: hsl(240 10% 3.9%);
-    --card: hsl(0 0% 100%);
+    --card: #FFFCF6;
     --card-foreground: hsl(240 10% 3.9%);
     --muted: #F3EEE3;
     --muted-foreground: #6E6656;
     --accent: #F3EEE3;
     --border: #D6CBB2;
     --input: #D6CBB2;
-    --point: #CB513B;            /* 포인트 컬러 */
+    --point: #BF0404;            /* 포인트 컬러 */
     --primary: var(--point);
     --primary-foreground: #FFFFFF;
     --secondary: #DED4BE;
     --secondary-foreground: hsl(240 5.9% 10%);
     --destructive: hsl(0 72% 51%);
-    --ring: #CB513B;
+    --ring: #BF0404;
     --gold: var(--point);
     --ok: hsl(142 71% 40%);
     --so: hsl(38 92% 50%);
     --re: hsl(0 72% 55%);
     --radius: 0.625rem;
-    --bar-bg: rgba(233, 225, 206, .85);
+    --bar-bg: rgba(237, 231, 218, .85);
     --art-bg: transparent;
     color-scheme: light;
   }
@@ -80,7 +80,7 @@
   .btn:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled, .btn[aria-disabled=true] { opacity: .5; pointer-events: none; }
-  .btn-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px rgba(203,81,59,.25); }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px rgba(191,4,4,.25); }
   .btn-primary:hover { opacity: .9; }
   .btn-outline { background: var(--background); color: var(--foreground); border-color: var(--input); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
   .btn-outline:hover { background: var(--accent); }
@@ -181,7 +181,7 @@
     display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   .hero-art { width: fit-content; margin: 0 auto 24px; border-radius: 20px; background: var(--art-bg); overflow: hidden; }
-  .hero-art img { display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto; }
+  .hero-art img { display: block; width: 400px; max-width: 100%; height: auto; margin: 0 auto; }
   .hero .h1 { font-size: 40px; letter-spacing: -.045em; line-height: 1.15; margin: 18px 0 16px; }
   .hero .lead { max-width: none; margin: 0 auto; }
 
@@ -292,12 +292,12 @@
   @media (prefers-reduced-motion: reduce) { .screen.active, .shake { animation: none; } }
   @media (max-width: 480px) {
     .hero-art { margin-bottom: 16px; }
-    .hero-art img { width: 260px; }
+    .hero-art img { width: 340px; }
     .hero .h1 { font-size: 32px; margin: 14px 0 12px; }
     .hero .lead { font-size: 13.5px; line-height: 1.7; letter-spacing: -.01em; }
   }
   @media (max-width: 480px) and (max-height: 700px) {
-    .hero-art img { width: 210px; }
+    .hero-art img { width: 290px; }
     .hero .h1 { font-size: 28px; }
   }
   @media (max-width: 360px) { .hero .h1 { font-size: 34px; } }
@@ -324,7 +324,7 @@
 <header class="site">
   <div class="container">
     <div class="header-actions">
-      <button class="btn btn-outline btn-sm" id="resetBtn" type="button"><svg class="i"><use href="#i-plus"/></svg><span>새 기록 작성</span></button>
+      <button class="btn btn-ghost btn-sm" id="resetBtn" type="button" style="color: var(--point)"><span>새 기록 작성</span></button>
     </div>
   </div>
 </header>
@@ -334,7 +334,7 @@
     <div class="stepper">
       <div class="step" data-p="1"><span class="num">1</span>올해 돌아보기</div>
       <div class="step-line"></div>
-      <div class="step" data-p="2"><span class="num">2</span>내년 목표</div>
+      <div class="step" data-p="2"><span class="num">2</span>내년 그려보기</div>
     </div>
     <div class="progress"><div id="progressFill"></div></div>
   </div>
@@ -342,16 +342,15 @@
   <!-- 시작 -->
   <section class="screen" id="s-start">
     <div class="hero">
-      <div class="hero-art"><img src="assets/main.png" width="271" height="231" alt="올해도 거친 세상 속에서 살아남았다 — 거북이와 토끼 일러스트"></div>
-      <p class="lead">눈 깜짝할 새 지나간 2026년.<br>올해는 뭘 했나 싶어도, 평범했던 하루에도<br>작은 기쁨과 칭찬할 순간들이 숨어 있어요.<br>소소한 일상을 돌아보고, 올해의 나에게 따뜻한 박수를 보내요.</p>
+      <div class="hero-art"><img src="assets/main-img.png" width="400" height="571" alt="GOOD BYE 2026, HAPPY NEW YEAR 2027 — 건배하는 거북이와 토끼 일러스트"></div>
     </div>
   </section>
 
   <!-- 1단계 -->
   <section class="screen" id="s-step1">
     <div class="page-head">
-      <h1 class="h1">돌아보니,<br>꽤 괜찮은 한 해였어요.</h1>
-      <p class="lead">특별한 일이 없어도 괜찮아요. 올해의 나를 하나씩 떠올려봐요. 평범했던 하루 속에도 웃었던 순간, 나름 뿌듯했던 일들이 있었을 거예요.</p>
+      <h1 class="h1">지나온 날은<br>다정하게.</h1>
+      <p class="lead">특별하지 않아도 괜찮아요.<br>평범했던 하루 속, 나름의 노력과 작은 기쁨을 떠올려봐요.</p>
     </div>
 
     <div class="card" id="q-word">
@@ -389,8 +388,8 @@
   <!-- 2단계 -->
   <section class="screen" id="s-step2">
     <div class="page-head">
-      <h1 class="h1">내년에도 나답게,<br>하나씩!</h1>
-      <p class="lead">새해에는 어떻게 보내고 싶으신가요? 거창한 목표가 아니어도 괜찮아요. 나를 조금 더 행복하게 해줄 작은 약속 3가지를 정해봐요.</p>
+      <h1 class="h1">다가올 날은<br>설렘으로.</h1>
+      <p class="lead">내년에는 어떤 일상이 기다리고 있을까요?<br>거창하지 않아도 좋아요.<br>나를 조금 더 행복하게 해줄 작은 약속을 정해봐요.</p>
     </div>
 
     <div class="card">
@@ -421,8 +420,8 @@
   <section class="screen" id="s-result">
     <article class="card award" id="card">
       <div class="award-top">
-        <img class="award-art" src="assets/card.png" width="280" height="206" alt="수고했어 올해도 — 건배하는 거북이와 토끼 일러스트">
-        <p class="award-msg">별일 없이 지나간 것 같아도,<br>나만의 속도로 여기까지 잘 걸어왔어요.<br class="m-br"> 내년에도 나답게, 화이팅!</p>
+        <img class="award-art" src="assets/img2.png" width="280" height="187" alt="수고했어 올해도 — 건배하는 거북이와 토끼 일러스트">
+        <p class="award-msg">완벽하지 않아도 괜찮았던 날들.<br>나만의 속도로 잘 걸어온 올해의 나에게,<br class="m-br"> 그리고 또 한 해를 시작할 나를 위해!</p>
       </div>
       <hr class="separator">
       <div class="award-body">
@@ -436,37 +435,37 @@
 
     <div class="closing">
       <b>2027년에도 나답게, 하나씩!</b>
-      <span>내년의 소소한 순간들도 기대할게요.</span>
+      <span>다가올 날들의 작은 행복을 기대하며!</span>
     </div>
 
     <div class="row">
-      <button class="btn btn-point-outline btn-lg" id="editBtn" type="button"><svg class="i"><use href="#i-pencil"/></svg>다시 수정하기</button>
+      <button class="btn btn-point-outline btn-lg" id="editBtn" type="button"><svg class="i"><use href="#i-pencil"/></svg>기록 수정하기</button>
       <button class="btn btn-primary btn-lg" id="copyBtn" type="button"><svg class="i"><use href="#i-copy"/></svg>내 기록 복사하기</button>
     </div>
 
     <div class="card" style="margin-top:12px">
       <div class="card-header">
-        <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-link"/></svg>내 기록 링크</h3>
-        <p class="card-desc">이 링크를 열면 다른 기기에서도, 내년에도 기록이 그대로 이어져요. 내 기록이 담겨 있으니 나만 보관해 주세요.</p>
+        <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-link"/></svg>나만의 기록 간직하기</h3>
+        <p class="card-desc">언제든 다시 꺼내볼 수 있도록 링크를 간직해요. 나의 이야기가 담겨 있으니 나만 보관해 주세요.</p>
       </div>
       <div class="card-content">
         <div class="row">
           <button class="btn btn-primary" id="myLinkBtn" type="button"><svg class="i"><use href="#i-link"/></svg>내 기록 링크 복사</button>
           <button class="btn btn-point-outline" id="shareBtn" type="button"><svg class="i"><use href="#i-share"/></svg>친구에게 공유</button>
         </div>
-        <p class="card-desc" style="margin-top:10px">친구에게는 기록 없이 빈 페이지 링크만 보내져요.</p>
+        <p class="card-desc" style="margin-top:10px">친구에게는 내 기록이 포함되지 않은 시작 페이지를 공유해요.</p>
       </div>
     </div>
 
-    <h2 class="section-title">내년의 나에게 다시 알려줄게요</h2>
-    <p class="section-desc">오늘 세운 목표를 잊지 않도록, 한 해의 중간과 끝에 다시 전해드릴게요. 캘린더 일정에는 내 기록 링크가 함께 담겨요.</p>
+    <h2 class="section-title">내년의 나에게, 안부를 전해요.</h2>
+    <p class="section-desc">오늘의 마음을 잊지 않도록, 한 해의 중간과 끝에 다시 만나기로 해요.</p>
 
     <div class="card">
       <div class="date-row">
         <div class="date-icon"><div class="m">2027.06</div><div class="d">1</div></div>
         <div class="date-info">
           <b>2027년 6월 1일</b>
-          <p>목표를 잘 실천하고 있는지 돌아보는 날</p>
+          <p>잘 지내고 있나요?<br>나와의 작은 약속을 돌아보는 날.</p>
           <div class="row">
             <a class="btn btn-point-outline btn-sm" id="cal-jun" target="_blank" rel="noopener"><svg class="i"><use href="#i-calendar-plus"/></svg>캘린더에 추가</a>
             <button class="btn btn-primary btn-sm" id="junNow" type="button">지금 돌아보기<svg class="i"><use href="#i-arrow-right"/></svg></button>
@@ -477,7 +476,7 @@
         <div class="date-icon"><div class="m">2027.12</div><div class="d">1</div></div>
         <div class="date-info">
           <b>2027년 12월 1일</b>
-          <p>올해도 얼마나 해냈는지 확인하는 날</p>
+          <p>올해도 수고했어요.<br>다시 한번 나를 위해 건배하는 날.</p>
           <div class="row">
             <a class="btn btn-point-outline btn-sm" id="cal-dec" target="_blank" rel="noopener"><svg class="i"><use href="#i-calendar-plus"/></svg>캘린더에 추가</a>
           </div>
@@ -487,7 +486,7 @@
 
     <div class="card" id="emailCard">
       <div class="card-header">
-        <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-mail"/></svg>이메일로 받기 <span class="badge badge-secondary" id="emailBadge">준비 중</span></h3>
+        <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-mail"/></svg>미래의 나에게 보내는 편지 <span class="badge badge-secondary" id="emailBadge">준비 중</span></h3>
         <p class="card-desc" id="emailDesc">메일 발송 기능을 준비하고 있어요. 지금은 캘린더에 추가해 두세요.</p>
       </div>
       <div class="card-content">
@@ -687,7 +686,7 @@
     start:  [{ html: '나만의 송년회 시작하기' + icon('arrow-right'), go: 'step1' }],
     step1:  [{ html: '다음' + icon('arrow-right'), go: 'step2', check: function () { if (!trim(state.word)) { nudge('q-word', 'hint-word'); return false; } return true; } }],
     step2:  [{ html: icon('arrow-left') + '이전', go: 'step1', sub: true },
-             { html: '수고한 나를 위해 치얼스 🥂', go: 'result', check: function () { if (!filledGoals().length) { nudge('q-goals', 'hint-goals'); return false; } state.doneAt = state.doneAt || new Date().toISOString(); return true; } }],
+             { html: '나를 위해, CHEERS! 🥂', go: 'result', check: function () { if (!filledGoals().length) { nudge('q-goals', 'hint-goals'); return false; } state.doneAt = state.doneAt || new Date().toISOString(); return true; } }],
     result: [],
     june:   [{ html: icon('arrow-left') + '이전', go: 'result', sub: true },
              { html: icon('check') + '돌아보기 저장', go: 'result', check: function () { toast('6월 돌아보기를 저장했어요'); return true; } }]
@@ -862,7 +861,7 @@
     var on = !!SUBSCRIBE_URL;
     $('emailBadge').hidden = on;
     $('emailDesc').textContent = on
-      ? '2027년 6월 1일, 12월 1일 오전 9시에 내 목표와 내 기록 링크를 메일로 보내 드려요.'
+      ? '2027년 6월 1일과 12월 1일 오전 9시, 오늘의 목표와 내 기록 링크를 이메일로 보내드려요.'
       : '메일 발송 기능을 준비하고 있어요. 지금은 캘린더에 추가해 두세요.';
     ['email', 'emailSubmit', 'consent'].forEach(function (id) { $(id).disabled = !on; });
     $('alertMail').hidden = !on;
@@ -906,17 +905,7 @@
   });
   $('importNo').addEventListener('click', function () { closeImport(); toast('지금 기록을 그대로 둘게요'); });
 
-  var resetArmed = false, resetTimer;
-  var resetLabel = function (btn, text, warn) { btn.querySelector('span').textContent = text; btn.classList.toggle('danger', !!warn); };
   $('resetBtn').addEventListener('click', function () {
-    var btn = this;
-    var hasData = trim(state.word) || filledGoals().length || trim(state.good) || trim(state.bad) || trim(state.nextWord);
-    if (hasData && !resetArmed) {
-      resetArmed = true; resetLabel(btn, '지우고 새로 쓸까요?', true);
-      resetTimer = setTimeout(function () { resetArmed = false; resetLabel(btn, '새 기록 작성'); }, 3000);
-      return;
-    }
-    clearTimeout(resetTimer); resetArmed = false; resetLabel(btn, '새 기록 작성');
     state = empty();
     document.querySelectorAll('[data-key]').forEach(function (el) { el.value = ''; updateCounter(el); });
     document.querySelectorAll('[data-goal]').forEach(function (el) { el.value = ''; updateCounter(el); });
