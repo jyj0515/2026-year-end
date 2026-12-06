@@ -864,7 +864,7 @@
   });
   $('junNow').addEventListener('click', function () { go('june'); });
   $('myLinkBtn').addEventListener('click', function () {
-    copy(myLink('june')).then(function (ok) { toast(ok ? '내 기록 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
+    copy(myLink()).then(function (ok) { toast(ok ? '내 기록 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
   });
   function resetToStart(msg) {
     state = empty();
