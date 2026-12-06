@@ -782,22 +782,23 @@
     var THIS = d.getFullYear() + '년';         // 복사 글에서는 '올해' 대신 실제 연도로
     var NEXT = (d.getFullYear() + 1) + '년';   // 복사 글에서는 '내년' 대신 실제 연도로
     var L = [
-      '🥂 수고했어 ' + THIS + '도',
-      '거친 세상 속에서도 나름 잘 살아낸 나.',
-      '이 정도면 꽤 잘한 거 아닐까? ' + NEXT + '도 나답게 화이팅!',
+      '🥂 나를 위한 작은 송년회 ' + d.getFullYear(),
+      '지나온 날은 다정하게, 다가올 날은 설렘으로.',
       '',
-      THIS + '의 나: ' + trim(state.word)
+      '[' + THIS + ', 지나온 날]',
+      '한마디로 표현한 나: ' + trim(state.word)
     ];
-    if (trim(state.good)) L.push(THIS + '의 작은 성취: ' + trim(state.good));
+    if (trim(state.good)) L.push('박수를 보내고 싶은 일: ' + trim(state.good));
     if (trim(state.bad)) L.push('조금 아쉬웠던 일: ' + trim(state.bad));
-    if (trim(state.nextWord)) L.push('', NEXT + '의 나에게: ' + trim(state.nextWord));
-    L.push('', NEXT + '에 해보고 싶은 3가지');
+    L.push('', '[' + NEXT + ', 다가올 날]');
+    if (trim(state.nextWord)) L.push(NEXT + '의 나에게: ' + trim(state.nextWord));
+    L.push('나를 위해 해보고 싶은 3가지');
     state.goals.forEach(function (g, i) {
       if (!trim(g)) return;
       var c = state.checks.jun[i];
       L.push('- ' + trim(g) + (c && STATUS[c] ? ' (6월 · ' + STATUS[c] + ')' : ''));
     });
-    L.push('', NEXT + '에도 나답게, 하나씩!', d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + '에 작성');
+    L.push('', '작은 약속을 하나씩, 나만의 속도로.', d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + '에 작성');
     return L.join('\n');
   }
 
@@ -852,12 +853,26 @@
   $('myLinkBtn').addEventListener('click', function () {
     copy(myLink()).then(function (ok) { toast(ok ? '내 기록 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
   });
+  function resetToStart(msg) {
+    state = empty();
+    document.querySelectorAll('[data-key]').forEach(function (el) { el.value = ''; updateCounter(el); });
+    document.querySelectorAll('[data-goal]').forEach(function (el) { el.value = ''; updateCounter(el); });
+    clearHint('q-word', 'hint-word'); clearHint('q-goals', 'hint-goals');
+    save(); go('start');
+    if (msg) toast(msg);
+  }
   $('shareBtn').addEventListener('click', function () {
     var shareUrl = location.origin + location.pathname + '?v=3';
     var data = { title: '나를 위한 작은 송년회', url: shareUrl };
     var canNativeShare = navigator.share && /^https?:$/.test(location.protocol);
-    if (canNativeShare) { navigator.share(data).catch(function () {}); return; }
-    copy(shareUrl).then(function (ok) { toast(ok ? '공유 링크를 복사했어요 (기록은 담기지 않아요)' : '복사에 실패했어요. 다시 시도해 주세요'); });
+    if (canNativeShare) {
+      navigator.share(data).then(function () { resetToStart('공유를 마쳤어요. 처음 화면으로 돌아갈게요'); }, function () {});
+      return;
+    }
+    copy(shareUrl).then(function (ok) {
+      if (ok) resetToStart('공유 링크를 복사했어요. 처음 화면으로 돌아갈게요');
+      else toast('복사에 실패했어요. 다시 시도해 주세요');
+    });
   });
 
   // ---- 점검 메일 신청 ----
@@ -909,13 +924,7 @@
   });
   $('importNo').addEventListener('click', function () { closeImport(); toast('지금 기록을 그대로 둘게요'); });
 
-  $('resetBtn').addEventListener('click', function () {
-    state = empty();
-    document.querySelectorAll('[data-key]').forEach(function (el) { el.value = ''; updateCounter(el); });
-    document.querySelectorAll('[data-goal]').forEach(function (el) { el.value = ''; updateCounter(el); });
-    clearHint('q-word', 'hint-word'); clearHint('q-goals', 'hint-goals');
-    save(); go('start'); toast('새 기록을 시작해요');
-  });
+  $('resetBtn').addEventListener('click', function () { resetToStart('새 기록을 시작해요'); });
 
   // ---- initial screen ----
   var now = new Date();
