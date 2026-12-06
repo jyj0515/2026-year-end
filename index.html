@@ -865,14 +865,9 @@
     var shareUrl = location.origin + location.pathname + '?v=3';
     var data = { title: '나를 위한 작은 송년회', url: shareUrl };
     var canNativeShare = navigator.share && /^https?:$/.test(location.protocol);
-    if (canNativeShare) {
-      navigator.share(data).then(function () { resetToStart('공유를 마쳤어요. 처음 화면으로 돌아갈게요'); }, function () {});
-      return;
-    }
-    copy(shareUrl).then(function (ok) {
-      if (ok) resetToStart('공유 링크를 복사했어요. 처음 화면으로 돌아갈게요');
-      else toast('복사에 실패했어요. 다시 시도해 주세요');
-    });
+    resetToStart(canNativeShare ? '공유 창을 열었어요. 처음 화면으로 돌아갈게요' : '공유 링크를 복사할게요');
+    if (canNativeShare) { navigator.share(data).catch(function () {}); return; }
+    copy(shareUrl).then(function (ok) { toast(ok ? '공유 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
   });
 
   // ---- 점검 메일 신청 ----
