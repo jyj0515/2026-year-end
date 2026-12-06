@@ -83,6 +83,7 @@
   .btn:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled, .btn[aria-disabled=true] { opacity: .5; pointer-events: none; }
+  .btn-block { display: flex; width: 100%; }
   .btn-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px rgba(191,4,4,.25); }
   .btn-primary:hover { opacity: .9; }
   .btn-outline { background: var(--background); color: var(--foreground); border-color: var(--input); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
@@ -449,14 +450,20 @@
     <div class="card" style="margin-top:12px">
       <div class="card-header">
         <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-link"/></svg>나만의 기록 간직하기</h3>
-        <p class="card-desc">언제든 다시 꺼내볼 수 있도록 링크를 간직해요. 나의 이야기가 담겨 있으니 나만 보관해 주세요.</p>
+        <p class="card-desc">언제든 다시 꺼내볼 수 있도록 내 기록 링크를 간직해요. 나만의 이야기가 담겨 있으니 혼자만 보관해 주세요.</p>
       </div>
       <div class="card-content">
-        <div class="row">
-          <button class="btn btn-primary" id="myLinkBtn" type="button"><svg class="i"><use href="#i-link"/></svg>내 기록 링크 복사</button>
-          <button class="btn btn-point-outline" id="shareBtn" type="button"><svg class="i"><use href="#i-share"/></svg>친구에게 공유</button>
-        </div>
-        <p class="card-desc" style="margin-top:10px">친구에게는 내 기록이 포함되지 않은 시작 페이지를 공유해요.</p>
+        <button class="btn btn-primary btn-block" id="myLinkBtn" type="button"><svg class="i"><use href="#i-link"/></svg>내 기록 링크 복사</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-header">
+        <h3 class="card-title" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-share"/></svg>친구에게 알려주기</h3>
+        <p class="card-desc">소중한 사람에게도 한 해를 돌아보는 시간을 선물해요. 내 기록은 공유되지 않아요.</p>
+      </div>
+      <div class="card-content">
+        <button class="btn btn-point-outline btn-block" id="shareBtn" type="button"><svg class="i"><use href="#i-share"/></svg>친구에게 공유</button>
       </div>
     </div>
 
