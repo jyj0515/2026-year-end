@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나를 위한 작은 송년회</title>
 <meta name="description" content="소소한 회고, 설레는 새해. 지나온 날은 다정하게, 다가올 날은 설렘으로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jyj0515.github.io/2026-year-end/">
 <meta property="og:title" content="나를 위한 작은 송년회">
 <meta property="og:description" content="소소한 회고, 설레는 새해. 지나온 날은 다정하게, 다가올 날은 설렘으로.">
+<meta property="og:image" content="https://jyj0515.github.io/2026-year-end/assets/OG%20Image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
@@ -181,7 +184,7 @@
     display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   .hero-art { width: fit-content; margin: 0 auto 24px; border-radius: 20px; background: var(--art-bg); overflow: hidden; }
-  .hero-art img { display: block; width: 400px; max-width: 100%; height: auto; margin: 0 auto; }
+  .hero-art img { display: block; width: 460px; max-width: 100%; height: auto; margin: 0 auto; }
   .hero .h1 { font-size: 40px; letter-spacing: -.045em; line-height: 1.15; margin: 18px 0 16px; }
   .hero .lead { max-width: none; margin: 0 auto; }
 
@@ -292,12 +295,12 @@
   @media (prefers-reduced-motion: reduce) { .screen.active, .shake { animation: none; } }
   @media (max-width: 480px) {
     .hero-art { margin-bottom: 16px; }
-    .hero-art img { width: 340px; }
+    .hero-art img { width: 400px; }
     .hero .h1 { font-size: 32px; margin: 14px 0 12px; }
     .hero .lead { font-size: 13.5px; line-height: 1.7; letter-spacing: -.01em; }
   }
   @media (max-width: 480px) and (max-height: 700px) {
-    .hero-art img { width: 290px; }
+    .hero-art img { width: 340px; }
     .hero .h1 { font-size: 28px; }
   }
   @media (max-width: 360px) { .hero .h1 { font-size: 34px; } }
@@ -342,7 +345,7 @@
   <!-- 시작 -->
   <section class="screen" id="s-start">
     <div class="hero">
-      <div class="hero-art"><img src="assets/main-img.png" width="400" height="571" alt="GOOD BYE 2026, HAPPY NEW YEAR 2027 — 건배하는 거북이와 토끼 일러스트"></div>
+      <div class="hero-art"><img src="assets/main-img.png" width="460" height="657" alt="GOOD BYE 2026, HAPPY NEW YEAR 2027 — 건배하는 거북이와 토끼 일러스트"></div>
     </div>
   </section>
 
@@ -850,7 +853,7 @@
     copy(myLink()).then(function (ok) { toast(ok ? '내 기록 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
   });
   $('shareBtn').addEventListener('click', function () {
-    var shareUrl = BASE_URL + (BASE_URL.indexOf('?') >= 0 ? '&' : '?') + 'v=2';
+    var shareUrl = location.origin + location.pathname + '?v=2';
     var data = { title: '나를 위한 작은 송년회', url: shareUrl };
     var canNativeShare = navigator.share && /^https?:$/.test(location.protocol);
     if (canNativeShare) { navigator.share(data).catch(function () {}); return; }
