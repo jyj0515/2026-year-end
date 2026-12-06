@@ -635,6 +635,8 @@
   var linkRecord = hashParams.get('r') ? decodeRecord(hashParams.get('r')) : null;
   var fromShare = new URLSearchParams(location.search).get('from') === 'share';
   if (location.hash || fromShare) { try { history.replaceState(null, '', BASE_URL); } catch (e) {} }
+  // 친구가 공유 링크로 들어오면 이전 기록(localStorage)이 보이지 않게 빈 세션으로 시작
+  if (fromShare) state = empty();
   var sameRecord = function (a, b) { return encodeRecord(a) === encodeRecord(b); };
   var pendingImport = null;
   if (linkRecord) {
