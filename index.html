@@ -633,7 +633,8 @@
   var hashParams = new URLSearchParams(location.hash.slice(1));
   var wantJune = hashParams.has('june');
   var linkRecord = hashParams.get('r') ? decodeRecord(hashParams.get('r')) : null;
-  if (location.hash) { try { history.replaceState(null, '', BASE_URL); } catch (e) {} }
+  var fromShare = new URLSearchParams(location.search).get('from') === 'share';
+  if (location.hash || fromShare) { try { history.replaceState(null, '', BASE_URL); } catch (e) {} }
   var sameRecord = function (a, b) { return encodeRecord(a) === encodeRecord(b); };
   var pendingImport = null;
   if (linkRecord) {
@@ -862,12 +863,11 @@
     if (msg) toast(msg);
   }
   $('shareBtn').addEventListener('click', function () {
-    var shareUrl = location.origin + location.pathname + '?v=3';
+    var shareUrl = location.origin + location.pathname + '?from=share';
     var data = { title: '나를 위한 작은 송년회', url: shareUrl };
     var canNativeShare = navigator.share && /^https?:$/.test(location.protocol);
-    resetToStart(canNativeShare ? '공유 창을 열었어요. 처음 화면으로 돌아갈게요' : '공유 링크를 복사할게요');
     if (canNativeShare) { navigator.share(data).catch(function () {}); return; }
-    copy(shareUrl).then(function (ok) { toast(ok ? '공유 링크를 복사했어요' : '복사에 실패했어요. 다시 시도해 주세요'); });
+    copy(shareUrl).then(function (ok) { toast(ok ? '공유 링크를 복사했어요 (기록은 담기지 않아요)' : '복사에 실패했어요. 다시 시도해 주세요'); });
   });
 
   // ---- 점검 메일 신청 ----
@@ -925,7 +925,8 @@
   var now = new Date();
   var isJune = now.getFullYear() >= 2027 && now.getMonth() === 5;
   var start;
-  if (wantJune && state.doneAt) start = 'june';
+  if (fromShare) start = 'start';
+  else if (wantJune && state.doneAt) start = 'june';
   else if (isJune && state.doneAt && !state.checks.jun.some(Boolean)) start = 'june';
   else if (state.doneAt && (state.step === 'result' || state.step === 'june')) start = 'result';
   else start = BARS[state.step] ? state.step : 'start';
