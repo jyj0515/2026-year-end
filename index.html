@@ -294,7 +294,7 @@
   @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   @media (prefers-reduced-motion: reduce) { .screen.active, .shake { animation: none; } }
   @media (max-width: 480px) {
-    .hero-art { width: calc(100% + 32px); margin-left: -16px; margin-right: -16px; margin-bottom: 16px; border-radius: 0; }
+    .hero-art { width: calc(100% + 8px); margin-left: -4px; margin-right: -4px; margin-bottom: 16px; }
     .hero-art img { width: 100%; }
     .hero .h1 { font-size: 32px; margin: 14px 0 12px; }
     .hero .lead { font-size: 13.5px; line-height: 1.7; letter-spacing: -.01em; }
@@ -759,8 +759,8 @@
     var d = state.doneAt ? new Date(state.doneAt) : new Date();
     $('r-date').textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
 
-    $('cal-jun').href = calUrl('[나를 위한 작은 송년회] 6월, 나와의 약속 돌아보기', '20270601', '20270602', '잘 지내고 있나요?\n어느덧 한 해의 중간에 가까워졌어요.\n연말에 다짐했던 나와의 작은 약속을 돌아봐요.\n\n조금 느려도 괜찮아요.\n남은 날들도 나만의 속도로!');
-    $('cal-dec').href = calUrl('[나를 위한 작은 송년회] 2027 연말 돌아보기', '20271201', '20271202', '어느새 또 한 해의 끝자락이에요.\n작년의 내가 기대했던 모습으로 지내고 있나요?\n\n모두 이루지 못했어도 괜찮아요.\n나만의 속도로 걸어온 올해의 나에게 박수를 보내요.');
+    $('cal-jun').href = calUrl('[나를 위한 작은 송년회 2026] 6월, 나와의 약속 돌아보기', '20270601', '20270602', '잘 지내고 있나요?\n어느덧 한 해의 중간에 가까워졌어요.\n연말에 다짐했던 나와의 작은 약속을 돌아봐요.\n\n조금 느려도 괜찮아요.\n남은 날들도 나만의 속도로!');
+    $('cal-dec').href = calUrl('[나를 위한 작은 송년회 2026] 2027 연말 돌아보기', '20271201', '20271202', '어느새 또 한 해의 끝자락이에요.\n작년의 내가 기대했던 모습으로 지내고 있나요?\n\n모두 이루지 못했어도 괜찮아요.\n나만의 속도로 걸어온 올해의 나에게 박수를 보내요.');
   }
 
   function calUrl(title, start, end, desc) {

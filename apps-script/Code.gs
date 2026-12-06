@@ -1,5 +1,5 @@
 /**
- * 올해도 거친 세상속에서 살아남았다 — 점검 메일 (구글 시트 + Apps Script)
+ * 나를 위한 작은 송년회 2026 — 점검 메일 (구글 시트 + Apps Script)
  *
  * 하는 일
  *  - doPost   : 웹앱에서 보낸 메일 신청을 시트에 저장 (같은 이메일이면 최신 내용으로 덮어씀)
@@ -12,7 +12,7 @@
  */
 
 // ===== 설정 =====
-const SERVICE_NAME = '올해도 거친 세상속에서 살아남았다';
+const SERVICE_NAME = '나를 위한 작은 송년회 2026';
 
 // 사이트를 웹에 올린 주소 (예: 'https://내아이디.github.io/2026_v/')
 // 메일에 들어갈 링크가 이 주소로 시작할 때만 신청을 받아요. (다른 사이트 링크를 넣은 스팸 방지)
@@ -154,8 +154,8 @@ function purgeAll_() {
 // ===== 메일 내용 =====
 function subject_(kind) {
   return kind === 'jun'
-    ? '[' + SERVICE_NAME + '] 6월, 목표 잘 지키고 있나요?'
-    : '[' + SERVICE_NAME + '] 2027년, 얼마나 해냈는지 돌아봐요';
+    ? '[' + SERVICE_NAME + '] 잘 지내고 있나요? 나와의 약속을 돌아봐요'
+    : '[' + SERVICE_NAME + '] 2027 연말, 다시 한번 나를 위해 건배를';
 }
 
 function mailHtml_(kind, r) {
@@ -166,25 +166,25 @@ function mailHtml_(kind, r) {
   const unsub = ScriptApp.getService().getUrl() + '?action=unsubscribe&token=' + encodeURIComponent(r[COL.token - 1]);
 
   const intro = kind === 'jun'
-    ? '반년 전, 2026년의 내가 2027년의 나에게 남긴 약속이에요.<br>지금까지 잘 지키고 있나요? 다시 시작해도 괜찮아요.'
-    : '2027년도 거의 다 지나갔어요.<br>2026년의 내가 남긴 약속, 얼마나 해냈는지 돌아봐요.';
+    ? '어느덧 한 해의 중간에 가까워졌어요.<br>연말에 다짐했던 나와의 작은 약속을 돌아봐요.<br><br>조금 느려도 괜찮아요. 남은 날들도 나만의 속도로!'
+    : '어느새 또 한 해의 끝자락이에요.<br>작년의 내가 기대했던 모습으로 지내고 있나요?<br><br>모두 이루지 못했어도 괜찮아요.<br>나만의 속도로 걸어온 올해의 나에게 박수를 보내요.';
   const btn = kind === 'jun' ? '지금 돌아보기' : '내 기록 보러 가기';
 
   const goalItems = goals.map(function (g, i) {
-    return '<tr><td style="padding:8px 0;vertical-align:top;width:28px"><span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#CB513B;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:22px">' + (i + 1) + '</span></td>'
+    return '<tr><td style="padding:8px 0;vertical-align:top;width:28px"><span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#BF0404;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:22px">' + (i + 1) + '</span></td>'
       + '<td style="padding:8px 0;font-size:15px;color:#18181b">' + esc_(g) + '</td></tr>';
   }).join('');
 
   return ''
-    + '<div style="background:#E9E1CE;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif">'
-    + '<div style="max-width:440px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px 24px">'
+    + '<div style="background:#EDE7DA;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif">'
+    + '<div style="max-width:440px;margin:0 auto;background:#FFFCF6;border-radius:16px;padding:28px 24px">'
     + '<p style="margin:0 0 6px;font-size:13px;color:#6E6656">' + esc_(SERVICE_NAME) + '</p>'
-    + '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.35;color:#18181b">' + (kind === 'jun' ? '지금까지 잘 해내고 있나요?' : '올해도 내가 해냈나요?') + '</h1>'
+    + '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.35;color:#18181b">' + (kind === 'jun' ? '잘 지내고 있나요?' : '올해도 수고했어요.') + '</h1>'
     + '<p style="margin:0 0 20px;font-size:14px;line-height:1.7;color:#6E6656">' + intro + '</p>'
     + (nextWord ? '<p style="margin:0 0 4px;font-size:12px;color:#6E6656">2027년의 나에게</p><p style="margin:0 0 18px;font-size:16px;font-weight:600;color:#18181b">' + esc_(nextWord) + '</p>' : '')
-    + '<p style="margin:0 0 4px;font-size:12px;color:#6E6656">2027년에 해보고 싶은 3가지</p>'
+    + '<p style="margin:0 0 4px;font-size:12px;color:#6E6656">2027년에 나를 위해 해보고 싶은 3가지</p>'
     + '<table role="presentation" style="border-collapse:collapse;margin:0 0 24px">' + goalItems + '</table>'
-    + '<a href="' + esc_(link) + '" style="display:block;text-align:center;background:#CB513B;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:10px">' + btn + '</a>'
+    + '<a href="' + esc_(link) + '" style="display:block;text-align:center;background:#BF0404;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:10px">' + btn + '</a>'
     + '</div>'
     + '<p style="max-width:440px;margin:16px auto 0;font-size:12px;line-height:1.6;color:#8C836F;text-align:center">'
     + '이 메일은 신청하신 분께만 2027년 6월 1일, 12월 1일 두 번 보내져요.<br>12월 메일을 보낸 뒤 이메일과 목표 정보는 삭제돼요.<br>'
